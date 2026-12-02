@@ -181,6 +181,15 @@ body.light-theme a {
     color: #ffc107;
 }
 
+.badge-lock::before {
+  content: "";
+  display: inline-block;
+  width: 38px;
+  height: 16px;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOCAxNiI+PHJlY3Qgd2lkdGg9IjM4IiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0iIzZjNzU3ZCIvPjx0ZXh0IHg9IjE5IiB5PSI4IiBkeT0iMC4zNWVtIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkxPQ0s8L3RleHQ+PC9zdmc+");
+  background-repeat: no-repeat;
+}
+
 /* Иконка Новое (New) */
 .badge-new::before {
     content: "\f067";
@@ -188,7 +197,19 @@ body.light-theme a {
     width: 38px;
     height: 16px;
     background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOCAxNiI+PHJlY3Qgd2lkdGg9IjM4IiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0iIzAwN2JmZiIvPjx0ZXh0IHg9IjE5IiB5PSIxMS45IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk5FVzwvdGV4dD48L3N2Zz4=");
+    background-repeat: no-repeat;
 }
+
+.badge-upd::before {
+  content: "";
+  display: inline-block;
+  width: 38px;
+  height: 16px;
+  margin-right: 5px;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOCAxNiI+PHJlY3Qgd2lkdGg9IjM4IiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0iI2RjMzU0NSIvPjx0ZXh0IHg9IjE5IiB5PSI4IiBkeT0iMC4zNWVtIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlVQRDwvdGV4dD48L3N2Zz4=");
+  background-repeat: no-repeat;
+}
+
 
 /* Кнопка переключения темы */
 .theme-toggle-btn {
