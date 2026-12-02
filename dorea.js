@@ -112,12 +112,10 @@ slider.addEventListener("mouseleave", startTimer);
 // Загрузка слайдера
 function initThemeSlider() {
     const isLight = document.body.classList.contains("light-theme");
-    console.log('isLight ' + isLight ? '0' : '1');
 
     const activeGroup = slider.querySelector(
         isLight ? '.slides-group[data-theme="light"]' : '.slides-group[data-theme="dark"]'
     );
-    console.log('activeGroup ' + activeGroup);
 
     // Берем слайды только из активной темы
     slides = activeGroup.querySelectorAll(".slide");
