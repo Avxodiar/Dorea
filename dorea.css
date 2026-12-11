@@ -30,11 +30,6 @@ body a:hover {
     text-decoration: underline;
 }
 
-.serif-i {
-  font-family: Georgia, "Times New Roman", serif;
-}
-
-
 /* Левая колонка для изображения */
 .sidebar-image {
     position: sticky;
