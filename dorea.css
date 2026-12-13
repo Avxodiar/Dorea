@@ -149,6 +149,10 @@ body.light-theme a {
     margin: 0;
 }
 
+.chapters {
+    position: relative;
+}
+
 /* Стиль для недоступных глав */
 .unavailable {
     color: #888888;

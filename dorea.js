@@ -1,10 +1,12 @@
 const toggleBtn = document.getElementById('themeToggle');
+const audioPlayer = document.getElementById('audioPlayer');
 
 // 1. Проверяем сохраненную тему при загрузке страницы
 const currentTheme = localStorage.getItem('theme');
 if (currentTheme === 'light') {
     document.body.classList.add('light-theme');
     toggleBtn.textContent = '🌙 Темная тема';
+    audioPlayer.dataset.theme = currentTheme;
 }
 
 // 2. Обработчик клика с сохранением выбора в LocalStorage
@@ -20,6 +22,7 @@ toggleBtn.addEventListener('click', () => {
     }
 
     localStorage.setItem('theme', theme);
+    audioPlayer.dataset.theme = theme;
 
     initThemeSlider();
 });
