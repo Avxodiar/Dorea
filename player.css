@@ -1,0 +1,202 @@
+/* Темная тема (по умолчанию) */
+.audio-player,
+.audio-player[data-theme="dark"] {
+  --bg-player: #1e1e24;
+  --text-main: #ffffff;
+  --text-muted: #b4b4c0;
+  --btn-bg: #2b2b36;
+  --btn-hover: #3d3d4d;
+  --btn-text: #ffffff;
+  --accent: #073a13;
+  --accent-hover: #28a745;
+/*   --active-track: #818cf8; */
+  --active-track: #28a745;
+  --border-color: #2e2e38;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+
+  --hover-row: rgba(0, 0, 0, 0.66);
+  --track-color: rgba(24, 24, 27, 0.5);
+}
+
+/* Светлая тема */
+.audio-player[data-theme="light"] {
+  --bg-player: #ffffff;
+  --text-main: #18181b;
+  --text-muted: #52525b;
+  --btn-bg: #f4f4f5;
+  --btn-hover: #e4e4e7;
+  --btn-text: #18181b;
+  --accent: #131366;
+  --accent-hover: #4338ca;
+  --active-track: #131366;
+  --border-color: #e4e4e7;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+  --hover-row: rgba(0, 0, 0, 0.25);
+  --track-color: rgba(24, 24, 27, 0.5);
+}
+
+.audio-player {
+  width: 100%;
+  max-width: 380px;
+  color: var(--text-main);
+/*   border-radius: 16px; */
+  padding: 20px;
+/*   box-shadow: var(--shadow); */
+  transition: background 0.25s, color 0.25s;
+  position: absolute;
+  z-index: 1;
+}
+
+.track-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 18px;
+  white-space: nowrap;
+/*   overflow: hidden; */
+/*   text-overflow: ellipsis; */
+  height: 3em;
+  max-height: 3em;
+  align-content: center;
+  background-color: rgba(66, 66, 66, 0.66);
+  border-radius: 13px;
+}
+.track-title .bonus {
+  display: block;
+  white-space: wrap;
+}
+
+
+.player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.player-btn {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.player-btn:hover {
+  background: var(--btn-hover);
+}
+
+.player-btn:active {
+  transform: scale(0.95);
+}
+
+.player-btn-main {
+  width: 56px;
+  height: 56px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.player-btn-main:hover {
+  background: var(--accent-hover);
+}
+
+
+.player-btn-track, .player-btn-notrack {
+  width: 32px;
+  height: 32px;
+  color: #0e7826;
+  padding: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: -40px;
+}
+
+/* Вписанный круг без заливки */
+.player-btn-track::after, .player-btn-notrack::after {
+  content: "";
+  position: absolute;
+  inset: 2px; /* Отступ от краёв квадратной кнопки, можно поставить 0 */
+  border: 2px solid currentColor; /* Толщина и цвет контура круга */
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+/* Треугольник оптически по центру */
+.player-btn-track::before, .player-btn-notrack::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 13px;
+  transform: translate(-38%, -50%);
+  background-color: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.player-btn-track:hover {
+  color: #28a745;
+}
+.player-btn-track:hover::after {
+  box-shadow: 0px 0px 5px 0px white;
+}
+
+.player-btn-notrack, .player-btn-notrack:hover {
+  color: darkgray;
+  box-shadow: none;
+}
+
+.playlist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+/*   border-top: 1px solid var(--border-color); */
+}
+
+.playlist li {
+  margin: 0;
+  padding: 12px 10px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--track-color);
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: color 0.2s, background 0.2s;
+}
+
+
+.playlist li:last-child {
+  border-bottom: none;
+}
+
+.playlist li:hover {
+  color: var(--text-main);
+  background: var(--hover-row);
+}
+
+.playlist li.active {
+  color: var(--active-track);
+  font-weight: 600;
+}
+
+
+/* Скрытие плеера до 2ого блока */
+.track-title, .player-controls, .playlist {
+  display: none;
+}
+#playerPrevBtn, #playerNextBtn {
+  pointer-events: none;
+  opacity: 0.3;
+  cursor: not-allowed;
+  user-select: none;
+}
