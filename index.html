@@ -9,13 +9,47 @@
 
     <link rel="stylesheet" href="main.css">
     <link rel="stylesheet" href="slider.css">
+    <link rel="stylesheet" href="player.css">
 
     <script src="main.js" defer></script>
+    <script src="player.js" defer></script>
 </head>
 <body>
 
     <!-- Левый блок с заглушкой 1080x1915 -->
     <aside class="sidebar-image">
+
+        <div class="audio-player" id="audioPlayer" data-theme="dark">
+            <audio id="audio" preload="metadata"></audio>
+
+            <div class="track-title">A13 —&nbsp;
+                <span id="playerCurrentTitle"></span>
+            </div>
+
+            <div class="player-controls">
+
+                <button class="player-btn" id="playerPrevBtn" title="Назад">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                    </svg>
+                </button>
+
+                <button class="player-btn player-btn-main"
+                    id="playerPlayPauseBtn" title="Плей / Пауза">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path id="playerPlayPauseIcon" d="M8 5v14l11-7z"/>
+                    </svg>
+                </button>
+
+                <button class="player-btn" id="playerNextBtn" title="Вперед">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                    </svg>
+                </button>
+            </div>
+            <ul class="playlist" id="playerPlaylist">
+            </ul>
+        </div>
 
         <!-- Набор слайдов для темной темы -->
         <div class="slides-group" data-theme="dark">
@@ -52,61 +86,81 @@
             <h1 class="main-title">Леди Малфой и мальчик который <s>выжил</s> бесит</h1>
         </div>
 
-        <ul>
+        <ul class="chapters">
             <li class="badge">
                 <span class="unavailable">Предисловие автора</span>
             </li>
             <li class="badge badge-success">
                 <a href="https://docs.google.com/document/d/1EpX7BrGcCAu129Fl5HPP5P-n3GLde-o0KmlR6NzNwUo/edit?tab=t.0" target="_blank">
-                    Глава 1. Рождение дочери.
+                    Глава 1. Рождение дочери
                 </a>
             </li>
             <li class="badge badge-success badge-edit">
                 <a href="https://docs.google.com/document/d/18Igj13DyjBg6qEdEWitNv85faZ3vIrMv4YstDweBxhY/edit?tab=t.0" class="badge-upd" target="_blank">
-                    Глава 2. Детство.
+                    Глава 2. Детство
                 </a>
             </li>
             <li class="badge badge-new">
                 <a href="https://docs.google.com/document/d/19BGU3Rfs7v81mgZQmGSxERE_RQvhjQoc9YiM8xcVPBY/edit?tab=t.0" target="_blank">
-                    Глава 3. Подготовка к учебе. Часть 1.
+                    Глава 3. Подготовка к учебе. Часть 1
                 </a>
             </li>
-            <li class="badge badge-lock">
+            <li class="badge badge-new">
                 <span class="unavailable">
-                    Глава 4. Подготовка к учебе. Часть 2.
+                    Глава 4. Подготовка к учебе. Часть 2
+                </span>
+            </li>
+            <li class="badge badge-lock">
+                <button class="player-btn player-btn-notrack"
+                    onclick="playTrack()" disabled>
+                </button>
+                <span class="unavailable">
+                    Глава 5. Хогвартс-экспресс
                 </span>
             </li>
             <li class="badge badge-lock">
                 <span class="unavailable">
-                    Глава 5. Хогвартс-экспресс.
+                    Глава 6. Распределяющая шляпа
                 </span>
             </li>
             <li class="badge badge-lock">
                 <span class="unavailable">
-                    Глава 6. Распределяющая шляпа.
+                    Глава 7. Букля
                 </span>
             </li>
             <li class="badge badge-lock">
                 <span class="unavailable">
-                    Глава 7. Букля.
+                    Глава 8. Первый урок зельеварения
                 </span>
             </li>
             <li class="badge badge-lock">
                 <span class="unavailable">
-                    Глава 8. Первый урок зельеварения.
+                    Глава 9. Первый урок полётов
                 </span>
             </li>
             <li class="badge badge-lock">
                 <span class="unavailable">
-                    Глава 9. Первый урок полётов.
+                    Глава 10. Осенние неудачи
                 </span>
             </li>
             <li class="badge badge-lock">
                 <span class="unavailable">
-                    Глава 10. Осенние неудачи.
+                    Глава 11. Сладость или гадость
                 </span>
             </li>
-            <li>Глава 11. &nbsp;<span class="unavailable">Сладость или гадость</span></li>
+            <li class="badge badge-lock">
+                <span class="unavailable">
+                    Глава 12. Вкус победы
+                </span>
+            </li>
+            <li class="badge badge-lock">
+                <span class="unavailable">
+                    Глава 13. Суета перед Рождеством
+                </span>
+            </li>
+            <li>
+                Глава 14. &nbsp;<span class="unavailable">Рождество в Хогвартсе</span>
+            </li>
 
             <li><span class="unavailable">. . .</span></li>
 
